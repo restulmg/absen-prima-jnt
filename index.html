@@ -3,90 +3,76 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Absen Harian</title>
+  <meta name="theme-color" content="#111315" />
+  <title>Absensi | Prima Niaga &amp; JNT</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <main class="container">
+    <header class="page-header">
+      <div class="brand-mark" aria-hidden="true">PN</div>
+      <div>
+        <p class="eyebrow">PRIMA NIAGA <span aria-hidden="true">·</span> JNT</p>
+        <h1>Absensi harian</h1>
+      </div>
+    </header>
 
-  <!-- Welcome overlay -->
-  <div id="welcome">
-    <h1>WELCOME TO ABSEN FORM</h1>
-  </div>
-
-  <div class="container">
-    <h1>📝 Absen Harian</h1>
-    <p>Tolong diisi sesuai dengan kondisi kedatangan.</p>
-
-    <!-- WIB clock -->
     <div id="wibClock" class="wib-clock" aria-live="polite"></div>
+    <div id="error-message" role="alert" aria-live="assertive"></div>
 
-    <!-- Status banner (on time / terlambat) -->
-    <div id="statusBanner" class="status-banner" aria-live="polite"></div>
-
-    <!-- Error box -->
-    <div id="error-message" aria-live="polite"></div>
-
-    <!-- IMPORTANT:
-         Submit pakai hidden iframe supaya anti-CORS dan lebih “pasti nyampe”.
-    -->
     <form id="absenForm"
           action="https://script.google.com/macros/s/AKfycbz-7GNspDYzbiNIpWyJTZIs1Kz5C8x6mbL0jjLMjDTpglPNfEY6mLOa8CbJvXYqYUgzmA/exec"
           method="post"
           target="submit_iframe"
           novalidate>
+      <label class="field-label" for="nama">Nama</label>
+      <input type="text" id="nama" name="nama" autocomplete="name" placeholder="Masukkan nama lengkap" required />
 
-      <label for="nama">Nama:</label>
-      <input type="text" id="nama" name="nama" autocomplete="name" />
+      <fieldset class="store-fieldset" id="lokasitokoGroup">
+        <legend class="field-label">Lokasi toko</legend>
+        <div class="radio-group">
+          <label class="radio-option">
+            <input type="radio" name="lokasitoko" value="Prima Niaga" required />
+            <span>Prima Niaga</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="lokasitoko" value="JNT" required />
+            <span>JNT</span>
+          </label>
+        </div>
+      </fieldset>
 
-      <label>Lokasi Toko:</label>
-      <div class="radio-group" id="lokasitokoGroup">
-        <label class="radio-option">
-          <input type="radio" name="lokasitoko" value="Berkah Restu" required />
-          <span>Berkah Restu</span>
-        </label>
-        <label class="radio-option">
-          <input type="radio" name="lokasitoko" value="Kencana Swalayan" required />
-          <span>Kencana Swalayan</span>
-        </label>
-      </div>
+      <section class="selfie-wrapper" aria-labelledby="selfieTitle">
+        <div class="section-heading">
+          <span class="step-number" aria-hidden="true">01</span>
+          <div>
+            <h2 id="selfieTitle">Foto selfie</h2>
+            <p>Ambil foto untuk melengkapi absensi.</p>
+          </div>
+        </div>
 
-      <label for="jamkedatangan">Jam Kedatangan:</label>
-      <input type="time" id="jamkedatangan" name="jamkedatangan" />
-
-      <label for="jamkepulangan">Jam Kepulangan:</label>
-      <input type="time" id="jamkepulangan" name="jamkepulangan" />
-
-      <!-- Selfie -->
-      <div class="selfie-wrapper">
-        <label>Ambil Foto Selfie:</label>
-
-        <div class="camera-area" id="cameraArea" aria-label="Area kamera">
+        <div class="camera-area" id="cameraArea" aria-label="Pratinjau kamera">
           <video id="video" autoplay playsinline muted></video>
           <div class="face-guide" aria-hidden="true"></div>
-          <img id="photoPreview" alt="Preview selfie" />
-          <canvas id="captureCanvas" style="display:none;"></canvas>
+          <img id="photoPreview" alt="Pratinjau selfie" />
+          <canvas id="captureCanvas" hidden></canvas>
+          <span class="camera-placeholder" aria-hidden="true">Kamera belum aktif</span>
         </div>
 
         <div class="selfie-controls">
-          <button type="button" id="cameraBtn" class="btn-camera">Take Picture</button>
-          <small class="hint">Posisikan wajah di oval, lalu tekan tombol.</small>
+          <button type="button" id="cameraBtn" class="btn-camera">Mulai kamera</button>
+          <small class="hint">Posisikan wajah di dalam panduan.</small>
         </div>
-      </div>
+      </section>
 
-      <!-- Hidden fields -->
       <input type="hidden" id="selfieInput" name="selfie" />
-      <input type="hidden" id="statusWaktu" name="status_waktu" />
-      <input type="hidden" id="clientWib" name="client_wib" />
-
-      <input type="submit" id="submitBtn" value="Submit" />
+      <button type="submit" id="submitBtn" class="submit-button">Kirim absensi <span aria-hidden="true">↗</span></button>
     </form>
 
-    <!-- Hidden iframe target -->
-    <iframe name="submit_iframe" id="submit_iframe" style="display:none;"></iframe>
-
-    <!-- Success message -->
+    <iframe name="submit_iframe" id="submit_iframe" title="Hasil pengiriman absensi" hidden></iframe>
     <div id="message" aria-live="polite"></div>
-  </div>
+    <p class="privacy-note">Waktu submit dicatat otomatis di Google Sheets.</p>
+  </main>
 
   <script src="script.js"></script>
 </body>
