@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Absen Harian</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Welcome overlay -->
+  <div id="welcome">
+    <h1>WELCOME TO ABSEN FORM</h1>
+  </div>
+
+  <div class="container">
+    <h1>📝 Absen Harian</h1>
+    <p>Tolong diisi sesuai dengan kondisi kedatangan.</p>
+
+    <!-- WIB clock -->
+    <div id="wibClock" class="wib-clock" aria-live="polite"></div>
+
+    <!-- Status banner (on time / terlambat) -->
+    <div id="statusBanner" class="status-banner" aria-live="polite"></div>
+
+    <!-- Error box -->
+    <div id="error-message" aria-live="polite"></div>
+
+    <!-- IMPORTANT:
+         Submit pakai hidden iframe supaya anti-CORS dan lebih “pasti nyampe”.
+    -->
+    <form id="absenForm"
+          action="https://script.google.com/macros/s/AKfycbz-7GNspDYzbiNIpWyJTZIs1Kz5C8x6mbL0jjLMjDTpglPNfEY6mLOa8CbJvXYqYUgzmA/exec"
+          method="post"
+          target="submit_iframe"
+          novalidate>
+
+      <label for="nama">Nama:</label>
+      <input type="text" id="nama" name="nama" autocomplete="name" />
+
+      <label>Lokasi Toko:</label>
+      <div class="radio-group" id="lokasitokoGroup">
+        <label class="radio-option">
+          <input type="radio" name="lokasitoko" value="Berkah Restu" required />
+          <span>Berkah Restu</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="lokasitoko" value="Kencana Swalayan" required />
+          <span>Kencana Swalayan</span>
+        </label>
+      </div>
+
+      <label for="jamkedatangan">Jam Kedatangan:</label>
+      <input type="time" id="jamkedatangan" name="jamkedatangan" />
+
+      <label for="jamkepulangan">Jam Kepulangan:</label>
+      <input type="time" id="jamkepulangan" name="jamkepulangan" />
+
+      <!-- Selfie -->
+      <div class="selfie-wrapper">
+        <label>Ambil Foto Selfie:</label>
+
+        <div class="camera-area" id="cameraArea" aria-label="Area kamera">
+          <video id="video" autoplay playsinline muted></video>
+          <div class="face-guide" aria-hidden="true"></div>
+          <img id="photoPreview" alt="Preview selfie" />
+          <canvas id="captureCanvas" style="display:none;"></canvas>
+        </div>
+
+        <div class="selfie-controls">
+          <button type="button" id="cameraBtn" class="btn-camera">Take Picture</button>
+          <small class="hint">Posisikan wajah di oval, lalu tekan tombol.</small>
+        </div>
+      </div>
+
+      <!-- Hidden fields -->
+      <input type="hidden" id="selfieInput" name="selfie" />
+      <input type="hidden" id="statusWaktu" name="status_waktu" />
+      <input type="hidden" id="clientWib" name="client_wib" />
+
+      <input type="submit" id="submitBtn" value="Submit" />
+    </form>
+
+    <!-- Hidden iframe target -->
+    <iframe name="submit_iframe" id="submit_iframe" style="display:none;"></iframe>
+
+    <!-- Success message -->
+    <div id="message" aria-live="polite"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
