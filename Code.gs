@@ -1,6 +1,7 @@
 const ATTENDANCE_SHEETS = ['PRIMA NIAGA', 'JNT'];
 const ATTENDANCE_HEADERS = ['Timestamp Server (WIB)', 'Nama', 'Lokasi Toko', 'Selfie URL'];
 const SELFIE_FOLDER_NAME = 'Absensi Prima Niaga - Selfie';
+const SPREADSHEET_ID_PROPERTY = 'ATTENDANCE_SPREADSHEET_ID';
 
 function setupAttendanceSheets() {
   const spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
@@ -9,6 +10,7 @@ function setupAttendanceSheets() {
   }
 
   spreadsheet.setSpreadsheetTimeZone('Asia/Jakarta');
+  PropertiesService.getScriptProperties().setProperty(SPREADSHEET_ID_PROPERTY, spreadsheet.getId());
   ATTENDANCE_SHEETS.forEach(function (name) {
     let sheet = spreadsheet.getSheetByName(name);
     if (!sheet) sheet = spreadsheet.insertSheet(name);
@@ -32,9 +34,7 @@ function doPost(event) {
     const imageMatch = selfieData.match(/^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/);
     if (!imageMatch) throw new Error('Foto selfie tidak valid. Ambil foto kembali.');
 
-    const spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
-    if (!spreadsheet) throw new Error('Spreadsheet absensi tidak ditemukan.');
-
+    const spreadsheet = getAttendanceSpreadsheet_();
     const sheet = spreadsheet.getSheetByName(store.toUpperCase());
     if (!sheet || !hasAttendanceHeaders_(sheet)) {
       throw new Error('Jalankan setupAttendanceSheets() pada Apps Script yang terhubung ke spreadsheet ini.');
@@ -62,6 +62,14 @@ function doPost(event) {
     console.error(error);
     return responsePage_(false, error && error.message ? error.message : 'Absensi gagal disimpan.');
   }
+}
+
+function getAttendanceSpreadsheet_() {
+  const spreadsheetId = PropertiesService.getScriptProperties().getProperty(SPREADSHEET_ID_PROPERTY);
+  if (!spreadsheetId) {
+    throw new Error('Jalankan setupAttendanceSheets() sekali dari Apps Script spreadsheet ini.');
+  }
+  return SpreadsheetApp.openById(spreadsheetId);
 }
 
 function configureAttendanceSheet_(sheet) {
